@@ -30,7 +30,8 @@ public class McpController : BaseController
             string payload = await response.Content.ReadAsStringAsync(HttpContext.RequestAborted);
             try
             {
-                if (JObject.Parse(payload)["items"] is not JArray)
+                var parsed = JObject.Parse(payload);
+                if (parsed["rows"] is not JArray && parsed["items"] is not JArray)
                     return StatusCode(502);
             }
             catch
@@ -39,6 +40,7 @@ public class McpController : BaseController
             }
 
             Response.Headers["Cache-Control"] = "no-store";
+            Response.Headers["Access-Control-Allow-Origin"] = "*";
             return Content(payload, "application/json; charset=utf-8");
         }
         catch (OperationCanceledException)

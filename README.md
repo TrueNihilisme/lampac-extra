@@ -328,7 +328,8 @@ on Android TV, it refreshes the screen once.
 ## <a id="glint"></a>Glint extensions
 
 Extensions for [Glint](https://github.com/TrueNihilisme/glint), a separate TV front-end for Samsung Tizen 4,
-live in its repository: [`extensions/`](https://github.com/TrueNihilisme/glint/tree/main/extensions).
+live in its repository: [`extensions/`](https://github.com/TrueNihilisme/glint/tree/main/extensions)
+(including `lampac.js`, `lampac-mcp.js`, `tmdb.js`, and `tvctl.js` for `EX.TvCtl`).
 
 ## <a id="updating"></a>Updating
 
